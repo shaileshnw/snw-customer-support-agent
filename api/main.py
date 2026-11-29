@@ -12,6 +12,8 @@ load_dotenv()
 
 app = FastAPI(title='Support Agent API', version='1.0.0')
 
+# Create the data directory if it doesn't exist (needed on Railway)
+os.makedirs('data', exist_ok=True)
 DB_PATH = os.path.join(os.path.dirname(__file__), '..', 'data', 'usage.db')
 
 def init_db():
