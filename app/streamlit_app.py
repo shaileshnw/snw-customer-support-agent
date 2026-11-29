@@ -3,7 +3,7 @@ import streamlit as st
 import requests
 import os
 
-API_URL = os.getenv('API_URL', 'http://localhost:8000/chat')
+API_URL = os.getenv('API_URL', 'https://snw-customer-support-agent-production.up.railway.app/chat')
 
 st.set_page_config(page_title='Support Agent', page_icon='🎧')
 st.title('🎧 Customer Support')
