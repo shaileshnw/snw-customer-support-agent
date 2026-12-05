@@ -5,7 +5,7 @@ from psycopg2.extras import RealDictCursor
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from dotenv import load_dotenv
-
+from typing import List, Dict
 from api.agent_core import run_agent
 from api.billing import increment_usage
 
@@ -45,7 +45,7 @@ def init_db():
 init_db()
 
 class ChatRequest(BaseModel):
-    message: str
+    messages: List[Dict[str, str]]  # [{"role": "user", "content": "..."}, ...]
     customer_id: str = 'demo_customer'
 
 class ChatResponse(BaseModel):
@@ -55,10 +55,17 @@ class ChatResponse(BaseModel):
 
 @app.post('/chat', response_model=ChatResponse)
 async def chat(request: ChatRequest):
+    # The last message is the current user input
+    user_message = request.messages[-1]["content"]
+
+    # Pass the FULL history to the agent
+    # (You will need to update run_agent to accept a list of messages)
     try:
-        reply = run_agent(request.message)
+        reply = run_agent(request.messages)  # <-- change run_agent signature
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+    # ... rest of your billing/logging code stays the same ...
 
     conn = get_db()
     cur = conn.cursor()

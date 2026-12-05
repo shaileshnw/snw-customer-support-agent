@@ -20,12 +20,21 @@ if prompt := st.chat_input('Describe your issue...'):
     st.session_state.messages.append({'role': 'user', 'content': prompt})
     with st.chat_message('user'):
         st.markdown(prompt)
+
     with st.chat_message('assistant'):
         with st.spinner('Thinking...'):
             try:
-                response = requests.post(API_URL, json={'message': prompt, 'customer_id': 'demo_customer'}, timeout=60)
-                answer = response.json()['reply'] if response.status_code == 200 else 'API error: ' + str(response.status_code)
+                response = requests.post(
+                    API_URL,
+                    json={
+                        "messages": st.session_state.messages,  # <-- full history
+                        "customer_id": "demo_customer"
+                    },
+                    timeout=60
+                )
+                answer = response.json()['reply'] if response.status_code == 200 else 'API error'
             except Exception as e:
                 answer = 'Could not reach server: ' + str(e)
             st.markdown(answer)
+
     st.session_state.messages.append({'role': 'assistant', 'content': answer})
