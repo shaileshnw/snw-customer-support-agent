@@ -45,7 +45,7 @@ def init_db():
 init_db()
 
 class ChatRequest(BaseModel):
-    messages: List[Dict[str, str]]  # [{"role": "user", "content": "..."}, ...]
+    messages: List[Dict[str, str]]
     customer_id: str = 'demo_customer'
 
 class ChatResponse(BaseModel):
@@ -145,3 +145,4 @@ async def get_usage(customer_id: str):
 @app.get("/")
 async def root():
     return {"status": "ok", "service": "support-agent", "docs": "/docs"}
+
