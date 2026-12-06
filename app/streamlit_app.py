@@ -38,3 +38,8 @@ if prompt := st.chat_input('Describe your issue...'):
             st.markdown(answer)
 
     st.session_state.messages.append({'role': 'assistant', 'content': answer})
+
+if response.status_code == 200:
+    answer = response.json()['reply']
+else:
+    answer = f"API error {response.status_code}: {response.text}"
