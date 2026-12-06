@@ -45,7 +45,7 @@ def init_db():
 init_db()
 
 class ChatRequest(BaseModel):
-    messages: List[Dict[str, str]]
+    message: str
     customer_id: str = 'demo_customer'
 
 class ChatResponse(BaseModel):
@@ -55,17 +55,10 @@ class ChatResponse(BaseModel):
 
 @app.post('/chat', response_model=ChatResponse)
 async def chat(request: ChatRequest):
-    # The last message is the current user input
-    user_message = request.messages[-1]["content"]
-
-    # Pass the FULL history to the agent
-    # (You will need to update run_agent to accept a list of messages)
     try:
-        reply = run_agent(request.messages)  # <-- change run_agent signature
+        reply = run_agent(request.message)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-
-    # ... rest of your billing/logging code stays the same ...
 
     conn = get_db()
     cur = conn.cursor()

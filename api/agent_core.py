@@ -68,6 +68,6 @@ agent = create_agent(
     ),
 )
 
-def run_agent(messages: list) -> str:
-    result = agent.invoke({'messages': messages})
+def run_agent(user_message: str) -> str:
+    result = agent.invoke({'messages': [{'role': 'user', 'content': user_message}]})
     return result['messages'][-1].content
