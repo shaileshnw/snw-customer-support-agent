@@ -16,6 +16,7 @@ for msg in st.session_state.messages:
     with st.chat_message(msg['role']):
         st.markdown(msg['content'])
 
+
 if prompt := st.chat_input('Describe your issue...'):
     st.session_state.messages.append({'role': 'user', 'content': prompt})
     with st.chat_message('user'):
@@ -27,17 +28,14 @@ if prompt := st.chat_input('Describe your issue...'):
                 response = requests.post(
                     API_URL,
                     json={"message": prompt, "customer_id": "demo_customer"},
-    		    timeout=60
+                    timeout=60
                 )
-                answer = response.json()['reply'] if response.status_code == 200 else 'API error'
+                if response.status_code == 200:
+                    answer = response.json()['reply']
+                else:
+                    answer = f"API error {response.status_code}: {response.text}"
             except Exception as e:
-                answer = 'Could not reach server: ' + str(e)
+                answer = f"Could not reach server: {e}"
             st.markdown(answer)
 
     st.session_state.messages.append({'role': 'assistant', 'content': answer})
-
-if response.status_code == 200:
-    answer = response.json()['reply']
-else:
-    answer = f"API error {response.status_code}: {response.text}"
-
