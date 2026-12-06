@@ -141,3 +141,7 @@ async def get_usage(customer_id: str):
     cur.close()
     conn.close()
     return {'customer_id': customer_id, 'total_messages': count}
+
+@app.get("/")
+async def root():
+    return {"status": "ok", "service": "support-agent", "docs": "/docs"}
